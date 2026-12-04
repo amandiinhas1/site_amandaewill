@@ -1390,5 +1390,64 @@
 
         console.log('💖 Site de Amor carregado com sucesso! Feliz Dia dos Namorados! ✨');
     </script>
+    <div class="music-player">
+    <button id="music-button" onclick="toggleMusic()">
+        🎵 Clique para ouvir nossa música ❤️
+    </button>
+
+    <div id="youtube-player"></div>
+</div>
+
+<style>
+.music-player {
+    text-align: center;
+    margin: 25px 0;
+}
+
+#music-button {
+    background: linear-gradient(135deg, #ff69b4, #e75480);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+}
+</style>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+let playing = false;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('youtube-player', {
+        height: '0',
+        width: '0',
+        videoId: 'nyuo9-OjNNg',
+        playerVars: {
+            autoplay: 0,
+            controls: 0
+        }
+    });
+}
+
+function toggleMusic() {
+    if (!player || !player.playVideo) return;
+
+    if (!playing) {
+        player.playVideo();
+        document.getElementById('music-button').innerHTML =
+            '❤️ Nossa música está tocando';
+        playing = true;
+    } else {
+        player.pauseVideo();
+        document.getElementById('music-button').innerHTML =
+            '🎵 Clique para ouvir nossa música ❤️';
+        playing = false;
+    }
+}
+</script>
 </body>
 </html>
