@@ -1407,21 +1407,22 @@
 <style>
 .music-player {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 10px;
+    right: 10px;
     z-index: 99999;
     text-align: center;
     pointer-events: auto;
 }
 
-#music-button {
-    background: linear-gradient(135deg, #ff69b4, #e75480);
-    color: white;
+.music-player iframe {
+    width: 200px;
+    height: 200px;
     border: none;
-    padding: 14px 25px;
-    border-radius: 30px;
-    font-size: 15px;
-    cursor: pointer;
+    border-radius: 15px;
+}
+
+#music-button {
+    display: none;
 }
 </style>
     
