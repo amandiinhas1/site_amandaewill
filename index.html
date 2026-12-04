@@ -1394,8 +1394,14 @@
     <button id="music-button" onclick="toggleMusic()">
         🎵 Clique para ouvir nossa música ❤️
     </button>
-
-    <div id="youtube-player"></div>
+<iframe
+    width="300"
+    height="200"
+    src="https://www.youtube.com/embed/nyuo9-OjNNg"
+    title="Nossa música"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+</iframe>
 </div>
 
 <style>
@@ -1418,39 +1424,6 @@
     cursor: pointer;
 }
 </style>
-
-<script>
-let player;
-let playing = false;
-
-function onYouTubeIframeAPIReady() {
-    player = new YT.Player('youtube-player', {
-        height: '200',
-        width: '300',
-        videoId: 'nyuo9-OjNNg',
-        playerVars: {
-            playsinline: 1,
-            autoplay: 0,
-            loop: 1,
-            playlist: 'nyuo9-OjNNg'
-        }
-    });
-}
-
-function toggleMusic() {
-    if (!player || !player.playVideo) return;
-
-    if (!playing) {
-        player.playVideo();
-        playing = true;
-    } else {
-        player.pauseVideo();
-        playing = false;
-    }
-}
-</script>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-
+    
 </body>
 </html>
