@@ -1415,8 +1415,6 @@
 }
 </style>
 
-<script src="https://www.youtube.com/iframe_api"></script>
-
 <script>
 let player;
 let playing = false;
@@ -1427,27 +1425,28 @@ function onYouTubeIframeAPIReady() {
         width: '0',
         videoId: 'nyuo9-OjNNg',
         playerVars: {
-            autoplay: 0,
-            controls: 0
+            playsinline: 1
         }
     });
 }
 
 function toggleMusic() {
-    if (!player || !player.playVideo) return;
+    if (!player) return;
 
     if (!playing) {
         player.playVideo();
+        playing = true;
         document.getElementById('music-button').innerHTML =
             '❤️ Nossa música está tocando';
-        playing = true;
     } else {
         player.pauseVideo();
+        playing = false;
         document.getElementById('music-button').innerHTML =
             '🎵 Clique para ouvir nossa música ❤️';
-        playing = false;
     }
 }
 </script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
