@@ -981,36 +981,7 @@
             clearTimeout(clickTimer);
             
             if (clickCount === 3) {
-                // Ativação do modo ultra dark
-                document.body.style.filter = 'hue-rotate(30deg) saturate(1.8) brightness(1.2)';
-                createHeartExplosion();
-                
-                // Criar texto flutuante
-                const text = document.createElement('div');
-                text.innerHTML = '🔥 TE AMO MUITO AMOR 🔥';
-                text.style.cssText = `
-                    position: fixed;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 3rem;
-                    font-weight: bold;
-                    background: linear-gradient(45deg, #ff0040, #ffd700);
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    background-clip: text;
-                    z-index: 9999;
-                    pointer-events: none;
-                    animation: ultra-text 3s ease-out forwards;
-                    text-shadow: 0 0 20px rgba(255, 0, 64, 0.8);
-                `;
-                document.body.appendChild(text);
-                
-                setTimeout(() => {
-                    text.remove();
-                    document.body.style.filter = '';
-                }, 3000);
-                
+               
                 clickCount = 0;
             } else {
                 clickTimer = setTimeout(() => {
