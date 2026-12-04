@@ -1425,32 +1425,32 @@ let playing = false;
 
 function onYouTubeIframeAPIReady() {
     player = new YT.Player('youtube-player', {
-        height: '0',
-        width: '0',
+        height: '200',
+        width: '300',
         videoId: 'nyuo9-OjNNg',
         playerVars: {
-            playsinline: 1
+            playsinline: 1,
+            autoplay: 0,
+            loop: 1,
+            playlist: 'nyuo9-OjNNg'
         }
     });
 }
 
 function toggleMusic() {
-    if (!player) return;
+    if (!player || !player.playVideo) return;
 
     if (!playing) {
         player.playVideo();
         playing = true;
-        document.getElementById('music-button').innerHTML =
-            '❤️ Nossa música está tocando';
     } else {
         player.pauseVideo();
         playing = false;
-        document.getElementById('music-button').innerHTML =
-            '🎵 Clique para ouvir nossa música ❤️';
     }
 }
 </script>
 
 <script src="https://www.youtube.com/iframe_api"></script>
+
 </body>
 </html>
